@@ -1,14 +1,3 @@
-# -*- coding: utf-8 -*-
-# ==============================================================================
-#  OB56 Kishor GLORY BOT — Battle Royale Core Engine
-#  Developer & Owner: Kishor
-#
-#  [WARNING / সতর্কবার্তা]
-#  This software and source code are exclusively developed & owned by Kishor.
-#  Unauthorized copying, stealing, or rebranding under another name/credit
-#  is strictly prohibited. Strict legal & technical action will be taken
-#  against anyone caught stealing or misusing these files.
-# ==============================================================================
 
 import sys, asyncio, httpx, random, json, socket, struct, time, os, uuid, threading, multiprocessing, queue, atexit
 import itertools, secrets, traceback, base64, collections, math
@@ -178,6 +167,8 @@ _REGIONAL_AREAS: Dict[str, List[Tuple[str, str]]] = {
 
 def _canonical_region(region: Optional[str]) -> str:
     r = str(region or 'BD').strip().upper()
+    if r in ('TAIWAN', 'TAIPEI', 'ROC'):
+        return 'TW'
     return 'EUROPE' if r == 'EU' else (r or 'BD')
 
 def _get_regional_ip(region: Optional[str]) -> str:
@@ -199,7 +190,7 @@ NEW_MATCH_DELAY = 6.0
 MAX_CONCURRENT_MATCHES = 0
 ENABLE_UDP_SHARDING = False if (_IS_TERMUX or _IS_LOW_MEM) else True
 UDP_SHARD_WORKERS = 2 if _IS_CLOUD else min(6, max(2, os.cpu_count() or 4))
-MAX_MATCH_DURATION = 2400
+MAX_MATCH_DURATION = 4800
 MATCH_IDLE_TIMEOUT = 60.0
 MATCH_GAME_IDLE_TIMEOUT = 90.0
 EXP_REFRESH_INTERVAL = 30.0
@@ -303,7 +294,7 @@ def _gen_veraddr():
     LoginBp = d['server_url'].replace('https://', '').replace('http://', '').rstrip('/')
     return (Ver, Ob, LoginBp)
 
-GEN_NAME_PREFIX = 'ᴋɪsʜᴏʀ_'
+GEN_NAME_PREFIX = 'Xama_'
 
 def _gen_name():
     chars = string.ascii_lowercase + string.digits
@@ -998,7 +989,7 @@ def cache_get(uid):
                                 _acv = str(a.get('client_version') or '1.135.4')
                                 _acvc = str(a.get('client_version_code') or '2019121489')
                                 _arv = 'OB56'
-                                e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'ᴋɪsʜᴏʀ_{str(uid)[-4:]}', 'region': a.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
+                                e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'Xama_{str(uid)[-4:]}', 'region': a.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
                                 cache[str(uid)] = e
                                 break
             except Exception:
@@ -1019,7 +1010,7 @@ def cache_get(uid):
                                             _acv = str(a.get('client_version') or '1.135.4')
                                             _acvc = str(a.get('client_version_code') or '2019121489')
                                             _arv = 'OB56'
-                                            e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'ᴋɪsʜᴏʀ_{str(uid)[-4:]}', 'region': tdata.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
+                                            e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'Xama_{str(uid)[-4:]}', 'region': tdata.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
                                             cache[str(uid)] = e
                                             break
                                 if e:
@@ -1497,7 +1488,14 @@ def ready_for_game(uid, key, iv, region='BD'):
 REGION_PROFILES: Dict[str, Dict[str, Any]] = {'IND': {'pkg_name': 'com.garena.game.ffi', 'apk_hash': 'dd9d4c174e0472d34b7fd34bd5924bc9', 'app_dir': '/data/app/~~OlJmIW-Yzl-44x2WnJP4Nw==/com.garena.game.ffi-_eDk_pQQMiFk1YUeqwJBvQ==', 'lib_arch': 'arm64', 'lib_field_73': 3, 'lib_field_76': 3, 'cpu_arch_field_81': '64', 'cpu_details': 'ARM64 FP ASIMD AES | 2200 | 8', 'screen_w': 2340, 'screen_h': 1080, 'dpi': '295', 'mem_field_16': 5586, 'gpu_renderer': 'Mali-G57 MC2', 'gpu_version': 'OpenGL ES 3.2 v1.r38p1', 'model': 'samsung SM-A155F', 'os_version': 'Android OS 14 / API-34 (UP1A.231005.007/E156BXXS6AYD4)', 'carrier': 'airtel', 'net_type': 'CarrierDataNetwork', 'net_apn': 'airtel', 'net_gen': '4G', 'city': 'Coimbatore', 'state': 'TN', 'client_version_code': '2019121489', 'memory_sig_94': 'KqsHT54jON6bxITmlrRyOrXWBqKqZ4BoqPzT/mhtriAfRt2dt7gC8pnAJfj11alcEUA5sD8BshSYQhxXT9RFmU6YzcI1FKK4MwxJcF4+kvelPD1H', 'storage_95': 111207, 'hotfix_106': 'https://dl-tata.freefireind.in/live/ABHotUpdates/|https://core-tata.freefireind.in/live/ABHotUpdates/|dff941d41e6e3a9e76f05ed71fdc8d87', 'hotfix_hash_107': '1.763c4ba554933976', 'mem_60': 108009, 'mem_61': 3859, 'mem_62': 5023, 'mem_64': 3987, 'mem_65': 108009, 'mem_66': 3987, 'mem_67': 108009, 'field_70': 4, 'region_code_26': 'IND', 'field_104': 11921, 'default_client_version': '1.135.3', 'play_pkg': 'com.garena.game.ffi'}, 'DEFAULT': {'pkg_name': 'com.dts.freefireth', 'apk_hash': 'b8e0cd5e295eee42f5860d3c86e483dd', 'app_dir': '/data/app/~~yACsV8QOk9OexgajWQP30A==/com.dts.freefireth-Bi_wPVrrhYM2nYncc29q7Q==', 'lib_arch': 'arm', 'lib_field_73': 2, 'lib_field_76': 1, 'cpu_arch_field_81': '32', 'cpu_details': 'ARMv7 VFPv3 NEON | 2002 | 8', 'screen_w': 1672, 'screen_h': 750, 'dpi': '338', 'mem_field_16': 3702, 'gpu_renderer': 'Mali-G52', 'gpu_version': 'OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8', 'model': 'samsung SM-E135F', 'os_version': 'Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)', 'carrier': 'airtel', 'net_type': 'CarrierDataNetwork', 'net_apn': 'airtel', 'net_gen': 'Cellular', 'city': 'Khulna', 'state': 'D', 'client_version_code': '2019121489', 'memory_sig_94': 'KqsHT3Yeqo3RLRl8efNiL3aL/1SHwlSrtK0DwNAqdkNBQz70TeVy+icaIwuR3UK4b65Uf3IG5xBFEv0uu+jQZI+rOYCmNCsXjJT4QcZaYgoaaUGG', 'storage_95': 111107, 'hotfix_106': 'https://dl-bs.ggpolarbear.com/live/ABHotUpdates/|https://core-bs.ggpolarbear.com/live/ABHotUpdates/|6b2078db9d22dd98f8e9386a39af8462', 'hotfix_hash_107': '1.ca0297f5195a4bdf', 'mem_60': 52037, 'mem_61': 5355, 'mem_62': 3723, 'mem_64': 5483, 'mem_65': 52037, 'mem_66': 5483, 'mem_67': 52037, 'field_70': 2, 'region_code_26': 'ID', 'field_104': 53792, 'default_client_version': '1.135.3', 'play_pkg': 'com.dts.freefireth'}}
 
 def _get_region_profile(region: str) -> Dict[str, Any]:
-    return REGION_PROFILES.get((region or 'ID').upper(), REGION_PROFILES['DEFAULT'])
+    reg = _canonical_region(region)
+    prof = REGION_PROFILES.get(reg, REGION_PROFILES['DEFAULT'])
+    if reg == 'TW':
+        prof = dict(prof)
+        prof['region_code_26'] = 'TW'
+        prof['city'] = 'Taipei'
+        prof['state'] = 'TW'
+    return prof
 
 def get_app_version(region: str='ID') -> str:
     prof = _get_region_profile(region)
@@ -3241,7 +3239,7 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
 
         while not local_closed:
             now = time.time()
-            if now - t0 > 3600 or (now - t0 > MAX_MATCH_DURATION and (last_game_activity == 0.0 or now - last_game_activity > 45.0)):
+            if now - t0 > 7200 or (now - t0 > MAX_MATCH_DURATION and (last_game_activity == 0.0 or now - last_game_activity > 45.0)):
                 print_warning(f'[MATCH #{match_index}] Safety cap reached at {int(now - t0)}s')
                 if ack_state == 'thunder_sharma_sent' and has_seen_game_sync:
                     completed = True
@@ -4667,8 +4665,9 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
             async with ts['members_lock']:
                 conf_cnt = len(ts.get('confirmed_members', set()))
             if conf_cnt < req_sz and conf_ev is not None:
+                print_info(f'[SQUAD] Team roster confirmation pending ({conf_cnt}/{req_sz}); waiting for server sync')
                 try:
-                    await asyncio.wait_for(conf_ev.wait(), timeout=1.5)
+                    await asyncio.wait_for(conf_ev.wait(), timeout=4.0)
                 except asyncio.TimeoutError:
                     pass
                 async with ts['members_lock']:
@@ -4953,6 +4952,8 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
             raise
         except Exception as e:
             print_error(f'[SQUAD] coordinator error: {e}')
+            if _team_active['flag'] and ts.get('epoch') == my_epoch and not bot_state.is_paused(uid_str):
+                await _trigger_squad_restart(ts, 'Leader coordinator failed -> rebuilding team', rotate_leader=True)
 
     async def _member_match_trigger(my_epoch: int, _team_active: dict = None):
         if _team_active is None:
@@ -4976,9 +4977,10 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                     if bot_state.is_paused(uid_str):
                         break
                     async with ts['lock']:
-                        if ts['leader_uid'] == uid_str:
-                            await asyncio.sleep(0.5)
-                            continue
+                        is_leader = ts['leader_uid'] == uid_str
+                    if is_leader:
+                        await asyncio.sleep(0.5)
+                        continue
                     if MAX_CONCURRENT_MATCHES > 0 and await _get_match_count(uid_str) >= MAX_CONCURRENT_MATCHES:
                         _search_started_at['t'] = None
                         last_ready_sent_at = 0.0
@@ -5249,6 +5251,16 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                         continue
                     holding_max = MAX_CONCURRENT_MATCHES > 0 and active >= MAX_CONCURRENT_MATCHES
                     forming_team = _use_squad and await _team_member_count(ts=ts) < _req_sz
+                    if _use_squad and team_coord_task and team_coord_task.done() and not team_coord_task.cancelled():
+                        async with ts['lock']:
+                            coordinator_stale = (
+                                ts.get('epoch') == my_epoch
+                                and ts.get('leader_uid') == uid_str
+                                and not ts.get('search_stopped')
+                            )
+                        if coordinator_stale:
+                            await _trigger_squad_restart(ts, 'Leader coordinator stopped -> rebuilding team', rotate_leader=True)
+                            raise ConnectionError('Squad coordinator restart')
                     if _use_squad and (not forming_team) and ts.get('searching') and (_search_started_at['t'] is None):
                         _search_started_at['t'] = ts.get('search_started_at') or asyncio.get_running_loop().time()
                     if holding_max:
@@ -6128,7 +6140,7 @@ async def main():
     _accs = load_accounts()
     if len(_accs) < TEAM_BOTS:
         _need = TEAM_BOTS - len(_accs)
-        _pfx = await _ask('Bot naam prefix (khali = ᴋɪsʜᴏʀ_): ')
+        _pfx = await _ask('Bot naam prefix (khali = Xama_): ')
         if _pfx:
             GEN_NAME_PREFIX = _pfx if _pfx.endswith('_') else _pfx + '_'
         print_info(f'[GEN] accounts {len(_accs)}/{TEAM_BOTS} - {_need} naye {GEN_NAME_PREFIX}xxxx accounts ban rahe...')

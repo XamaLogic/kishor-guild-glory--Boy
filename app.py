@@ -89,7 +89,10 @@ os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 21600
 OWNER_PASSWORD = os.environ.get("OWNER_PASSWORD", "Kishor143X")
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Kishor143")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "xama")
+UNLIMITED_CREDITS = 100000000000000
+BOT_NAME_PREFIX = "Xama"
+BOT_BIO = "只相信上帝- XIAMA"
 
 NEW_MATCH_DELAY = 6.0
 
@@ -102,6 +105,7 @@ REGION_CLIENT_URLS = {
     "US": "https://client.us.freefiremobile.com",
     "NA": "https://client.us.freefiremobile.com",
     "SAC": "https://client.us.freefiremobile.com",
+    "TW": "https://clientbp.ppmainecoonghj.com",
 }
 
 
@@ -216,7 +220,8 @@ class BotState:
         return self.accounts.get(self._resolve_uid(uid), {})
 
     def register_account(self, uid, nickname, region="BD", level=1, exp=0,
-                         likes=0, token=None, auth_uid=None, group_id=None, clan_id=None):
+                         likes=0, token=None, auth_uid=None, group_id=None, clan_id=None,
+                         bio=None):
         uid = str(uid)
         auth_s = str(auth_uid) if auth_uid else None
         existing = dict(self.accounts.get(uid, {}))
@@ -243,6 +248,7 @@ class BotState:
             "auth_uid": auth_s or existing.get("auth_uid"),
             "group_id": group_id or existing.get("group_id"),
             "clan_id": clan_id or existing.get("clan_id"),
+            "bio": bio or existing.get("bio") or BOT_BIO,
             "status": cur_status,
             "current_exp": exp,
             "initial_exp": existing.get("initial_exp", exp),
@@ -366,7 +372,7 @@ def load_users() -> dict:
             "admin": {
                 "password": admin_pwd_hash,
                 "is_admin": True,
-                "credits": 999999,
+                "credits": UNLIMITED_CREDITS,
                 "guilds": [],
                 "created": time.time(),
             }
@@ -382,10 +388,18 @@ def load_users() -> dict:
                 data["admin"] = {
                     "password": admin_pwd_hash,
                     "is_admin": True,
-                    "credits": 999999,
+                    "credits": UNLIMITED_CREDITS,
                     "guilds": data.get("admin", {}).get("guilds", []),
                     "created": data.get("admin", {}).get("created", time.time()),
                 }
+                save_users(data)
+            changed = False
+            for user in data.values():
+                if isinstance(user, dict):
+                    if int(user.get("credits", 0) or 0) != UNLIMITED_CREDITS:
+                        user["credits"] = UNLIMITED_CREDITS
+                        changed = True
+            if changed:
                 save_users(data)
             return data
     except Exception:
@@ -684,7 +698,7 @@ def _refund_user_credits(owner_username: Optional[str], amount: int):
 
 
 # ==================== FOUR-ACCOUNT SQUAD CREATION ====================
-async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "ᴋɪsʜᴏʀ", owner_username: Optional[str] = None):
+async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "Xama", owner_username: Optional[str] = None):
     bot_state.creating = True
     bot_state.create_progress = []
     bot_state.create_meta = {
@@ -725,7 +739,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             lambda: AccountGenerator.generate_batch(
                 count=count,
                 region=region,
-                prefix=password_prefix or "ᴋɪsʜᴏʀ",
+                prefix=password_prefix or "Xama",
                 active_mode=True,
                 callback=_prog,
             ),
@@ -798,7 +812,8 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
                 "uid": uid_s,
                 "password": str(a["password"]),
                 "account_id": str(a.get("account_id") or uid_s),
-                "nickname": str(a.get("name") or a.get("nickname") or f"ᴋɪsʜᴏʀ_{uid_s[-4:]}"),
+                "nickname": str(a.get("name") or a.get("nickname") or f"{BOT_NAME_PREFIX}_{uid_s[-4:]}"),
+                "bio": BOT_BIO,
                 "region": region,
                 "level": int(a.get("level", 2) or 2),
                 "exp": int(a.get("exp", 48) or 48),
@@ -830,7 +845,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             acc_id_s = str(a.get("account_id") or uid_s)
             bot_state.register_account(
                 uid=acc_id_s,
-                nickname=str(a.get("name") or a.get("nickname") or f"ᴋɪsʜᴏʀ_{uid_s[-4:]}"),
+                nickname=str(a.get("name") or a.get("nickname") or f"{BOT_NAME_PREFIX}_{uid_s[-4:]}"),
                 region=region,
                 level=int(a.get("level", 2) or 2),
                 exp=int(a.get("exp", 48) or 48),
@@ -1014,12 +1029,12 @@ async def api_logs_clear(request):
 async def api_create_team(request):
     try:
         body = await request.json()
-        region = str(body.get("region", "BD")).upper()
+        region = canonical_region(str(body.get("region", "BD")).strip())
         clan_id = str(body.get("clan_id", "")).strip() or "3101807266"
         count = max(1, min(4, int(body.get("count", 4))))
         if bot_state.creating:
             return aiohttp.web.json_response({"ok": False, "error": "Creation already in progress"})
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "ᴋɪsʜᴏʀ"))
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "Xama"))
         return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} Kishor bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
@@ -1028,15 +1043,58 @@ async def api_create_team(request):
 async def api_account_add(request):
     try:
         body = await request.json()
-        uid = str(body.get("uid", "")).strip()
-        pwd = str(body.get("password", "")).strip()
-        if not uid or not pwd:
+        region = canonical_region(str(body.get("region") or "BD").strip())
+        clan_id = str(body.get("clan_id") or "").strip()
+        if clan_id and (
+            not re.fullmatch(r"\d{1,19}", clan_id)
+            or not 0 < int(clan_id) <= 9223372036854775807
+        ):
+            return aiohttp.web.json_response({"ok": False, "status": "error", "error": "Guild ID must be a positive numeric ID"}, status=400)
+
+        raw_accounts = body.get("accounts")
+        if isinstance(raw_accounts, list):
+            accounts = [
+                (str(a.get("uid", "")).strip(), str(a.get("password", "")).strip())
+                for a in raw_accounts if isinstance(a, dict)
+            ]
+        else:
+            accounts = [(str(body.get("uid", "")).strip(), str(body.get("password", "")).strip())]
+
+        if not accounts:
             return aiohttp.web.json_response({"ok": False, "status": "error", "error": "UID and password required"}, status=400)
-        if uid in bot_state.account_workers and not bot_state.account_workers[uid].done():
-            return aiohttp.web.json_response({"ok": False, "status": "error", "error": "Account worker already running"}, status=400)
-        task = asyncio.create_task(br_engine.account_loop_guest(uid, pwd))
-        bot_state.account_workers[uid] = task
-        return aiohttp.web.json_response({"ok": True, "status": "ok"})
+        if len(accounts) > 100:
+            return aiohttp.web.json_response({"ok": False, "status": "error", "error": "Maximum 100 accounts per batch"}, status=400)
+
+        started = []
+        skipped = []
+        invalid = []
+        for uid, pwd in accounts:
+            if not uid or not pwd:
+                invalid.append({"uid": uid, "error": "UID and password required"})
+                continue
+            if uid in bot_state.account_workers and not bot_state.account_workers[uid].done():
+                skipped.append({"uid": uid, "error": "Account worker already running"})
+                continue
+            task = asyncio.create_task(br_engine.account_loop_guest(
+                uid, pwd, region_override=region, clan_override=clan_id or None
+            ))
+            bot_state.account_workers[uid] = task
+            started.append(uid)
+
+        if started:
+            message = f"Started {len(started)} account{'s' if len(started) != 1 else ''}"
+            if clan_id:
+                message += "; guild join requests will be sent after login."
+        else:
+            message = "No accounts started"
+        return aiohttp.web.json_response({
+            "ok": bool(started),
+            "status": "ok" if started else "error",
+            "message": message,
+            "started": started,
+            "skipped": skipped,
+            "invalid": invalid,
+        })
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "status": "error", "error": str(e)}, status=400)
 
@@ -1166,7 +1224,7 @@ async def api_register(request):
     users[u] = {
         "password": _hash_password(p),
         "is_admin": False,
-        "credits": 20,
+        "credits": UNLIMITED_CREDITS,
         "guilds": [],
         "created": time.time(),
     }
@@ -1211,7 +1269,7 @@ async def api_me(request):
             "is_admin": True,
             "is_owner": bool(s.get("is_owner", False)),
             "role": s.get("role", "owner" if s.get("is_owner") else "admin"),
-            "credits": 999999,
+            "credits": UNLIMITED_CREDITS,
             "guilds": [],
         })
     users = load_users()
@@ -1264,8 +1322,8 @@ async def api_start_guild(request):
         return aiohttp.web.json_response({"ok": False, "error": "Another squad launch is already in progress. Wait a moment and retry."})
 
     if s["username"] in ("__owner__", "__admin__"):
-        asyncio.create_task(create_four_accounts(region, guild_id, count, "ᴋɪsʜᴏʀ", owner_username=s["username"]))
-        return aiohttp.web.json_response({"ok": True, "credits_left": 999999})
+        asyncio.create_task(create_four_accounts(region, guild_id, count, "Xama", owner_username=s["username"]))
+        return aiohttp.web.json_response({"ok": True, "credits_left": UNLIMITED_CREDITS})
 
     users = load_users()
     u = users.get(s["username"])
@@ -1280,7 +1338,7 @@ async def api_start_guild(request):
         "at": time.time(),
     })
     save_users(users)
-    asyncio.create_task(create_four_accounts(region, guild_id, count, "ᴋɪsʜᴏʀ", owner_username=s["username"]))
+    asyncio.create_task(create_four_accounts(region, guild_id, count, "Xama", owner_username=s["username"]))
     return aiohttp.web.json_response({"ok": True, "credits_left": u["credits"]})
 
 
@@ -1354,7 +1412,7 @@ async def api_teams(request):
             bots_live.append({
                 "uid": str(live.get("uid") or gid),
                 "auth_uid": auid,
-                "nickname": live.get("nickname") or a.get("nickname") or f"ᴋɪsʜᴏʀ_{auid[-4:]}",
+                "nickname": live.get("nickname") or a.get("nickname") or f"{BOT_NAME_PREFIX}_{auid[-4:]}",
                 "status": st,
                 "is_paused": paused,
                 "active_matches": am,
@@ -1612,7 +1670,7 @@ async def api_squad_info(request):
             account_id = str(a.get("account_id", "")).strip()
             acc_info = bot_state.get_account(auth_uid) or bot_state.get_account(account_id)
             token = acc_info.get("token") or (token_cache.get(auth_uid) or {}).get("token") or a.get("jwt_token") or a.get("token") or ""
-            nickname = acc_info.get("nickname") or a.get("nickname") or f"ᴋɪsʜᴏʀ_{auth_uid[-4:]}"
+            nickname = acc_info.get("nickname") or a.get("nickname") or f"{BOT_NAME_PREFIX}_{auth_uid[-4:]}"
             bots.append({
                 "nickname": nickname,
                 "account_id": account_id or auth_uid,
@@ -2179,7 +2237,7 @@ async def api_admin_user_action(request):
             return aiohttp.web.json_response({"ok": False, "error": "Password must be at least 4 characters"})
         if username in users:
             return aiohttp.web.json_response({"ok": False, "error": "Username already exists"})
-        users[username] = {"password": _hash_password(pw), "credits": cr, "created": time.time(), "guilds": [], "is_admin": False}
+        users[username] = {"password": _hash_password(pw), "credits": UNLIMITED_CREDITS, "created": time.time(), "guilds": [], "is_admin": False}
         save_users(users)
         return aiohttp.web.json_response({"ok": True, "username": username, "credits": cr})
     if username not in users:
@@ -2419,7 +2477,7 @@ async def main():
                         "uid": uid,
                         "password": pwd,
                         "account_id": str(a.get("account_id") or uid),
-                        "nickname": str(a.get("nickname") or f"ᴋɪsʜᴏʀ_{uid[-4:]}"),
+                        "nickname": str(a.get("nickname") or f"{BOT_NAME_PREFIX}_{uid[-4:]}"),
                         "region": reg,
                         "level": int(a.get("level", 2) or 2),
                         "exp": int(a.get("exp", 48) or 48),

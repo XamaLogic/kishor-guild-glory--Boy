@@ -129,8 +129,9 @@ body::after{width:460px;height:460px;bottom:-120px;right:-100px;background:radia
 .form-grid-3{display:grid;grid-template-columns:1fr 1.25fr .85fr;gap:12px;margin-bottom:12px}
 #view-dashboard .field,#view-admin .field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 #view-dashboard .field label,#view-admin .field label{font-size:10px;letter-spacing:.7px;color:var(--dim);font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:6px}
-#view-dashboard .field input,#view-dashboard .field select,#view-admin .field input,#view-admin .field textarea{width:100%;min-height:42px;padding:9px 13px;border-radius:10px;background:rgba(10,5,5,.75);border:1px solid var(--line);color:#fffaf0;font-size:13px;outline:none;transition:.18s}
-#view-dashboard .field input:focus,#view-dashboard .field select:focus,#view-admin .field input:focus,#view-admin .field textarea:focus{border-color:var(--cyan)}
+#view-dashboard .field input,#view-dashboard .field select,#view-dashboard .field textarea,#view-admin .field input,#view-admin .field textarea{width:100%;min-height:42px;padding:9px 13px;border-radius:10px;background:rgba(10,5,5,.75);border:1px solid var(--line);color:#fffaf0;font-size:13px;outline:none;transition:.18s}
+#view-dashboard .field input:focus,#view-dashboard .field select:focus,#view-dashboard .field textarea:focus,#view-admin .field input:focus,#view-admin .field textarea:focus{border-color:var(--cyan)}
+#view-dashboard .field textarea{min-height:126px;resize:vertical;font-family:JetBrains Mono,monospace;line-height:1.55}
 #view-admin .field textarea{min-height:82px;resize:vertical}
 #view-dashboard .field select option{background:#140808;color:#fff}
 .launch-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:10px;background:rgba(245,179,1,.06);border:1px solid var(--line);margin-bottom:14px}
@@ -296,7 +297,7 @@ button.kp-pop-btn.cancel{background:rgba(255,255,255,.08);color:#e2e8f0}button.k
 .empty{padding:28px 14px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 #view-indexer .overlay{position:fixed;inset:0;z-index:600;display:none;place-items:center;background:rgba(7,3,3,.84);backdrop-filter:blur(10px);padding:16px}#view-indexer .overlay.show{display:grid}
 #view-indexer .dialog{width:min(400px,100%);padding:22px;border:1px solid var(--line2);border-radius:18px;background:var(--card)}
-#view-indexer .dialog h3{margin-bottom:14px;font-size:16px;display:flex;align-items:center;gap:8px}#view-indexer .field{display:grid;gap:6px;margin:12px 0}#view-indexer .field label{font-size:10px;color:var(--dim);font-weight:800;text-transform:uppercase}#view-indexer .field input{border:1px solid var(--line);border-radius:10px;background:#0a0505;padding:10px 12px;color:#fff;outline:none}
+#view-indexer .dialog h3{margin-bottom:14px;font-size:16px;display:flex;align-items:center;gap:8px}#view-indexer .field{display:grid;gap:6px;margin:12px 0}#view-indexer .field label{font-size:10px;color:var(--dim);font-weight:800;text-transform:uppercase}#view-indexer .field input,#view-indexer .field select{border:1px solid var(--line);border-radius:10px;background:#0a0505;padding:10px 12px;color:#fff;outline:none}#view-indexer .field select option{background:#140808;color:#fff}
 .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 
 /* 4. ADMIN / OWNER */
@@ -450,7 +451,7 @@ button.adm-sm.gold{background:rgba(245,179,1,.12);color:var(--cyan)}button.adm-s
                 <div class="launch-caption"><i class="fa-solid fa-sparkles"></i><span>Choose your region, enter the clan ID, then set your bot count.</span></div>
                 <div class="form-grid-3">
                     <div class="field"><label><i class="fa-solid fa-earth-asia"></i>Region</label>
-                        <select id="g-region"><option value="BD">BD - Bangladesh</option><option value="IND">IND - India</option><option value="ID">ID - Indonesia</option><option value="ME">ME - Middle East</option><option value="PK">PK - Pakistan</option><option value="VN">VN - Vietnam</option><option value="TH">TH - Thailand</option><option value="BR">BR - Brazil</option><option value="NA">NA - North America</option></select></div>
+                        <select id="g-region"><option value="BD">BD - Bangladesh</option><option value="IND">IND - India</option><option value="ID">ID - Indonesia</option><option value="ME">ME - Middle East</option><option value="PK">PK - Pakistan</option><option value="VN">VN - Vietnam</option><option value="TH">TH - Thailand</option><option value="TW">TW - Taiwan</option><option value="BR">BR - Brazil</option><option value="NA">NA - North America</option></select></div>
                     <div class="field"><label><i class="fa-solid fa-users"></i>Clan ID</label><input id="g-clan" type="text" placeholder="Enter guild ID (e.g. 3101807266)" inputmode="numeric"></div>
                     <div class="field"><label><i class="fa-solid fa-robot"></i>Squad Size</label>
                         <select id="g-count"><option value="1">1 Bot</option><option value="2">2 Bots</option><option value="3">3 Bots</option><option value="4" selected>4 Bots (Full Squad)</option></select></div>
@@ -535,12 +536,12 @@ button.adm-sm.gold{background:rgba(245,179,1,.12);color:var(--cyan)}button.adm-s
             <div class="panel"><div class="panel-head"><h2><i class="fa-solid fa-chart-area"></i>Weekly Glory Growth Chart</h2><span style="font:700 10.5px JetBrains Mono,monospace;color:var(--mint)">LIVE SYNC</span></div><div id="glory-chart-panel"><div class="empty">Collecting clan baseline…</div></div></div>
         </section>
         <main class="content">
-            <section class="panel"><div class="panel-head"><h2><i class="fa-solid fa-robot"></i>Bot Accounts</h2><div class="filters"><button type="button" class="ftab active" data-filter="all">All</button><button type="button" class="ftab" data-filter="match">In Match</button><button type="button" class="ftab" data-filter="search">Searching</button><button type="button" class="ftab" data-filter="paused">Paused</button><input class="search" id="search" placeholder="Search name / guild / UID"></div></div><div class="account-list" id="accounts"><div class="empty">Loading account data…</div></div></section>
+            <section class="panel"><div class="panel-head"><h2><i class="fa-solid fa-robot"></i>Bot Accounts</h2><div class="filters"><button type="button" class="ftab active" data-filter="all">All</button><button type="button" class="ftab" data-filter="match">In Match</button><button type="button" class="ftab" data-filter="search">Searching</button><button type="button" class="ftab" data-filter="paused">Paused</button><select class="search" id="region-filter" aria-label="Filter accounts by region"><option value="all">All regions</option><option value="TW">Taiwan (TW)</option></select><input class="search" id="search" placeholder="Search name / guild / UID"></div></div><div class="account-list" id="accounts"><div class="empty">Loading account data…</div></div></section>
             <section class="panel"><div class="panel-head"><h2><i class="fa-solid fa-terminal"></i>Live Activity Log</h2><div class="filters"><button type="button" class="ftab active" data-lfilter="all">All</button><button type="button" class="ftab" data-lfilter="success">OK</button><button type="button" class="ftab" data-lfilter="warning">Warn</button><button type="button" class="ftab" data-lfilter="error">Err</button><input class="search" id="log-search" style="width:130px" placeholder="Filter logs"><button type="button" class="btn small" id="clear-logs">Clear</button></div></div><div class="logs" id="logs"><div class="empty">Loading activity…</div></div></section>
         </main>
         <div class="dev-footer"><b>𝗢𝗕𝟱𝟲 𝗞𝗶𝘀𝗵𝗼𝗿 𝗚𝗟𝗢𝗥𝗬 𝗕𝗢𝗧</b> • By <b>Kishor</b> | ⚠️ Theft or unauthorized rebranding is strictly prohibited.</div>
     </div>
-    <div class="overlay" id="overlay"><form class="dialog" id="account-form"><h3><i class="fa-solid fa-user-plus" style="color:var(--cyan)"></i>Add Bot Account</h3><div class="field"><label for="idx-uid">Account UID</label><input id="idx-uid" autocomplete="off" required></div><div class="field"><label for="idx-password">Password</label><input id="idx-password" type="password" autocomplete="off" required></div><div class="dialog-actions"><button class="btn" type="button" id="cancel">Cancel</button><button class="btn primary shine-btn" type="submit">Add Bot</button></div></form></div>
+    <div class="overlay" id="overlay"><form class="dialog" id="account-form"><h3><i class="fa-solid fa-user-plus" style="color:var(--cyan)"></i>Add Bot Accounts</h3><div class="field"><label for="idx-credentials">Account IDs and Passwords</label><textarea id="idx-credentials" autocomplete="off" required placeholder="123456789|password1&#10;987654321|password2&#10;&#10;One account per line: UID|password"></textarea><small style="color:var(--dim);font-size:10px">Accepted separators: <b>|</b>, tab, comma, or colon. You can add multiple accounts at once.</small></div><div class="field"><label for="idx-region">Region</label><select id="idx-region"><option>BD</option><option>IND</option><option>PK</option><option>SG</option><option>ID</option><option>ME</option><option>CIS</option><option>TH</option><option>TW</option><option>EU</option><option>US</option><option>SAC</option><option>LK</option><option>VN</option><option>BR</option><option>NA</option></select></div><div class="field"><label for="idx-clan-id">Guild ID (optional)</label><input id="idx-clan-id" inputmode="numeric" autocomplete="off" placeholder="Enter guild ID to request joining automatically"><small style="color:var(--dim);font-size:10px">A join request is sent after all bots log in. Guild approval may still be required.</small></div><div class="dialog-actions"><button class="btn" type="button" id="cancel">Cancel</button><button class="btn primary shine-btn" type="submit">Add Accounts</button></div></form></div>
     <div class="overlay" id="confirm-overlay"><div class="dialog"><h3><i class="fa-solid fa-trash-can" style="color:var(--red)"></i>Remove Account</h3><div id="confirm-msg" style="font-size:12.5px;color:var(--dim);line-height:1.5"></div><div class="dialog-actions"><button class="btn" type="button" id="confirm-no">Cancel</button><button class="btn danger" type="button" id="confirm-yes">Remove</button></div></div></div>
 </section>
 
@@ -1041,7 +1042,7 @@ function manualRefresh(){ loadBots(); loadMe(false); toast("Refreshed","info"); 
 $("g-count").addEventListener("change", updateLaunchButton);
 
 /* 3. LIVE INDEXER */
-let idxAllAccounts=[], idxAllTeams=[], idxClanMap={}, idxAllPaused=false, idxActiveFilter="all", idxActiveLogFilter="all", idxLastLogsRaw=[], idxHistFallback=[], _idxLoading=false;
+let idxAllAccounts=[], idxAllTeams=[], idxClanMap={}, idxAllPaused=false, idxActiveFilter="all", idxActiveRegionFilter="all", idxActiveLogFilter="all", idxLastLogsRaw=[], idxHistFallback=[], _idxLoading=false;
 function idxGetGuildInfo(a){
     const uid=String(a.uid||""), auth=String(a.auth_uid||"");
     for(const t of idxAllTeams){ const ids=new Set([...(t.uids||[]).map(String),...(t.account_ids||[]).map(String)]); if(ids.has(uid)||(auth&&ids.has(auth))||(a.clan_id&&String(a.clan_id)===String(t.clan_id))) return {clanId:String(t.clan_id||a.clan_id||""), clanName:(t.clan_info&&t.clan_info.clan_name)||t.clan_name||`Guild ${a.clan_id}`}; }
@@ -1077,6 +1078,8 @@ function idxRenderAccounts(){
     const q = $("search").value.trim().toLowerCase(), maxM = Number(window.maxConcurrent||0);
     const rows = idxAllAccounts.filter(a => {
         const st=String(a.status||"").toUpperCase(), p=!!(a.is_paused||st==="PAUSED"), am=Number(a.active_matches||0);
+        const region=String(a.region||"BD").trim().toUpperCase();
+        if(idxActiveRegionFilter==="TW" && region!=="TW" && region!=="TAIWAN") return false;
         if(idxActiveFilter==="match" && !(am>0||st.includes("IN_MATCH"))) return false;
         if(idxActiveFilter==="search" && !st.includes("SEARCH")) return false;
         if(idxActiveFilter==="paused" && !p) return false;
@@ -1087,7 +1090,8 @@ function idxRenderAccounts(){
         const cls=(p||st==="OFFLINE"||st==="ERROR")?"off":(am>0||st.includes("IN_MATCH")?"match":(/CONNECT|JOIN|TEAM/.test(st)?"warn":""));
         const lbl=p?"PAUSED":(am>0||st.includes("IN_MATCH")?(maxM>0?`IN MATCH (${am}/${maxM})`:`IN MATCH (${am} LIVE)`):st);
         const exp=Number(a.current_exp??a.exp??0), pct=Math.max(4,Math.min(100,Number(a.progress_pct)||((exp%1000)/10)||(am*10)));
-        return `<article class="account"><div class="acc-top"><div><div class="acc-name">${esc(a.nickname||"Player")} · <span style="color:var(--dim);font-size:12px">${esc(g.clanName)}</span></div>${g.clanId?`<div class="acc-sub">Guild ID: ${esc(g.clanId)}</div>`:""}<div class="acc-id">Bot UID ${esc(uid)} · ${esc(a.region||"BD")}</div></div><span class="pill ${cls}"><i class="dot"></i>${esc(lbl)}</span></div><div class="acc-stats"><span>Lv <b>${Number(a.level)||1}</b></span><span>Glory <b>${Number(a.clan_glory||0).toLocaleString()}</b></span><span>EXP <b>${exp.toLocaleString()}</b></span><span>Matches <b>${mp}${am>0?` (${am} live)`:""}</b></span><span>Squad <b>${esc(a.group_id||"—")}</b></span></div><div class="bar"><span style="width:${pct}%"></span></div><div class="acc-actions"><button class="btn small" data-action="pause" data-uid="${escAttr(uid)}">${p?"Resume":"Pause"}</button><button class="btn small" data-action="refresh" data-uid="${escAttr(uid)}">Refresh</button><button class="btn small danger" data-action="delete" data-uid="${escAttr(uid)}" data-auth="${escAttr(a.auth_uid||"")}">Remove</button></div></article>`;
+        const region=String(a.region||"BD").trim().toUpperCase(), regionLabel=region==="TW"||region==="TAIWAN"?"Taiwan (TW)":region;
+        return `<article class="account"><div class="acc-top"><div><div class="acc-name">${esc(a.nickname||"Player")} · <span style="color:var(--dim);font-size:12px">${esc(g.clanName)}</span></div>${g.clanId?`<div class="acc-sub">Guild ID: ${esc(g.clanId)}</div>`:""}<div class="acc-id">Bot UID ${esc(uid)} · ${esc(regionLabel)}</div></div><span class="pill ${cls}"><i class="dot"></i>${esc(lbl)}</span></div><div class="acc-stats"><span>Lv <b>${Number(a.level)||1}</b></span><span>Glory <b>${Number(a.clan_glory||0).toLocaleString()}</b></span><span>EXP <b>${exp.toLocaleString()}</b></span><span>Matches <b>${mp}${am>0?` (${am} live)`:""}</b></span><span>Squad <b>${esc(a.group_id||"—")}</b></span></div><div class="bar"><span style="width:${pct}%"></span></div><div class="acc-actions"><button class="btn small" data-action="pause" data-uid="${escAttr(uid)}">${p?"Resume":"Pause"}</button><button class="btn small" data-action="refresh" data-uid="${escAttr(uid)}">Refresh</button><button class="btn small danger" data-action="delete" data-uid="${escAttr(uid)}" data-auth="${escAttr(a.auth_uid||"")}">Remove</button></div></article>`;
     }).join("") : `<div class="empty">No matching bots.</div>`);
 }
 function idxRenderLogs(logs){
@@ -1127,11 +1131,32 @@ $("view-indexer").addEventListener("click", async e => {
     }
 });
 $("search").addEventListener("input", idxRenderAccounts); $("log-search").addEventListener("input", ()=>idxRenderLogs());
+$("region-filter").addEventListener("change", e => { idxActiveRegionFilter=e.target.value; idxRenderAccounts(); });
 $("refresh").onclick = async () => { $("refresh-label").textContent="Syncing…"; await idxLoad(); $("refresh-label").textContent="Refresh"; };
 $("pause-all").onclick = async () => { await apiJson("/api/account/pause_all", {method:"POST"}); toast("Updated","info"); idxLoad(); };
 $("clear-logs").onclick = async () => { await apiJson("/api/logs/clear", {method:"POST"}); toast("Cleared","info"); idxLoad(); };
 $("add-account").onclick = () => $("overlay").classList.add("show"); $("cancel").onclick = () => $("overlay").classList.remove("show");
-$("account-form").onsubmit = async e => { e.preventDefault(); try{ await apiJson("/api/account/add", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({uid:$("idx-uid").value.trim(), password:$("idx-password").value})}); $("overlay").classList.remove("show"); e.target.reset(); toast("Account added","success"); setTimeout(idxLoad, 500); }catch(err){ toast(err.message,"error"); } };
+$("account-form").onsubmit = async e => {
+    e.preventDefault();
+    const accounts = $("idx-credentials").value.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
+        let parts;
+        if(line.includes("|")) parts = [line.slice(0, line.indexOf("|")), line.slice(line.indexOf("|") + 1)];
+        else if(line.includes("\t")) parts = [line.slice(0, line.indexOf("\t")), line.slice(line.indexOf("\t") + 1)];
+        else if(line.includes(",")) parts = [line.slice(0, line.indexOf(",")), line.slice(line.indexOf(",") + 1)];
+        else if(line.includes(":")) parts = [line.slice(0, line.indexOf(":")), line.slice(line.indexOf(":") + 1)];
+        else parts = [line, ""];
+        return {uid: (parts[0] || "").trim(), password: (parts[1] || "").trim()};
+    }).filter(a => a.uid && a.password);
+    if(!accounts.length){ toast("Enter at least one UID|password pair","error"); return; }
+    try{
+        const d=await apiJson("/api/account/add", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({accounts, region:$("idx-region").value, clan_id:$("idx-clan-id").value.trim()})});
+        $("overlay").classList.remove("show");
+        e.target.reset();
+        const skipped=d.skipped?.length||0, invalid=d.invalid?.length||0;
+        toast(d.message+(skipped||invalid?` · ${skipped} skipped, ${invalid} invalid`:""), d.started?.length?"success":"error");
+        setTimeout(idxLoad, 500);
+    }catch(err){ toast(err.message,"error"); }
+};
 
 /* 4. ADMIN / OWNER PANEL */
 let _admLogFilter = "all", _admCouponFilter = "all";

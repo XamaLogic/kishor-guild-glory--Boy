@@ -9,4 +9,4 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Set `OWNER_PASSWORD` and `ADMIN_PASSWORD` environment variables before deploying.
+The default admin password is `xama`. Set `OWNER_PASSWORD` and `ADMIN_PASSWORD` environment variables before deploying to override the defaults.
