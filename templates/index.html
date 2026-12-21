@@ -570,7 +570,7 @@ h1,h2,h3,.brand-name,.tb-brand,.tb-name,.intro-title,.ch-title,.card-title,.bb-t
         </div>
         <div class="tb-right">
             <button type="button" class="tb-nav-chip" onclick="openView('indexer')"><i class="fa-solid fa-satellite-dish"></i><span>Indexer</span></button>
-            <button type="button" class="tb-nav-chip" onclick="openView('admin')"><i class="fa-solid fa-shield-halved"></i><span>Admin</span></button>
+            <button type="button" class="tb-nav-chip" onclick="openView('admin')"><i class="fa-solid fa-shield-halved"></i><span>Admin / Owner</span></button>
             <div class="tb-pill"><i class="fa-solid fa-coins"></i><span id="credits-value">0</span> credits</div>
             <button type="button" class="tb-avatar" id="tb-avatar" onclick="toggleAvatarMenu()">A</button>
         </div>
@@ -595,7 +595,7 @@ h1,h2,h3,.brand-name,.tb-brand,.tb-name,.intro-title,.ch-title,.card-title,.bb-t
                 <div class="launch-caption"><i class="fa-solid fa-sparkles"></i><span>Choose your region, enter the clan ID, then set your bot count.</span></div>
                 <div class="form-grid-3">
                     <div class="field"><label><i class="fa-solid fa-earth-asia"></i>Region</label>
-                        <select id="g-region"><option value="BD">BD - Bangladesh</option><option value="IND">IND - India</option><option value="ID">ID - Indonesia</option><option value="ME">ME - Middle East</option><option value="PK">PK - Pakistan</option><option value="VN">VN - Vietnam</option><option value="TH">TH - Thailand</option><option value="BR">BR - Brazil</option><option value="NA">NA - North America</option></select></div>
+                        <select id="g-region"><option value="BD">BD - Bangladesh</option><option value="IND">IND - India</option><option value="ID">ID - Indonesia</option><option value="ME">ME - Middle East</option><option value="PK">PK - Pakistan</option><option value="VN">VN - Vietnam</option><option value="TH">TH - Thailand</option><option value="TW">TW - Taiwan</option><option value="BR">BR - Brazil</option><option value="NA">NA - North America</option></select></div>
                     <div class="field"><label><i class="fa-solid fa-users"></i>Clan ID</label><input id="g-clan" type="text" placeholder="Enter guild ID (e.g. 3101807266)" inputmode="numeric"></div>
                     <div class="field"><label><i class="fa-solid fa-robot"></i>Squad Size</label>
                         <select id="g-count"><option value="1">1 Bot</option><option value="2">2 Bots</option><option value="3">3 Bots</option><option value="4" selected>4 Bots (Full Squad)</option></select></div>
@@ -685,7 +685,7 @@ h1,h2,h3,.brand-name,.tb-brand,.tb-name,.intro-title,.ch-title,.card-title,.bb-t
         </main>
         <div class="dev-footer"><b>XAMA DELUXE 𝗚𝗟𝗢𝗥𝗬 𝗕𝗢𝗧</b> • By <b>Xama</b> | ⚠️ Theft or unauthorized rebranding is strictly prohibited.</div>
     </div>
-    <div class="overlay" id="overlay"><form class="dialog" id="account-form"><h3><i class="fa-solid fa-user-plus" style="color:var(--cyan)"></i>Add Bot Account</h3><div class="field"><label for="idx-uid">Account UID</label><input id="idx-uid" autocomplete="off" required></div><div class="field"><label for="idx-password">Password</label><input id="idx-password" type="password" autocomplete="off" required></div><div class="dialog-actions"><button class="btn" type="button" id="cancel">Cancel</button><button class="btn primary shine-btn" type="submit">Add Bot</button></div></form></div>
+    <div class="overlay" id="overlay"><form class="dialog" id="account-form"><h3><i class="fa-solid fa-user-plus" style="color:var(--cyan)"></i>Add Bot Account</h3><div class="field"><label for="idx-uid">Account UID</label><input id="idx-uid" autocomplete="off" required></div><div class="field"><label for="idx-password">Password</label><input id="idx-password" type="password" autocomplete="off" required></div><div class="field"><label for="idx-region">Region</label><select id="idx-region"><option value="BD">BD - Bangladesh</option><option value="IND">IND - India</option><option value="PK">PK - Pakistan</option><option value="SG">SG - Singapore</option><option value="ID">ID - Indonesia</option><option value="ME">ME - Middle East</option><option value="CIS">CIS</option><option value="TH">TH - Thailand</option><option value="TW">TW - Taiwan</option><option value="EU">EU - Europe</option><option value="US">US - United States</option><option value="SAC">SAC - South America</option><option value="LK">LK - Sri Lanka</option><option value="VN">VN - Vietnam</option><option value="BR">BR - Brazil</option><option value="NA">NA - North America</option></select></div><div class="dialog-actions"><button class="btn" type="button" id="cancel">Cancel</button><button class="btn primary shine-btn" type="submit">Add Bot</button></div></form></div>
     <div class="overlay" id="confirm-overlay"><div class="dialog"><h3><i class="fa-solid fa-trash-can" style="color:var(--red)"></i>Remove Account</h3><div id="confirm-msg" style="font-size:12.5px;color:var(--dim);line-height:1.5"></div><div class="dialog-actions"><button class="btn" type="button" id="confirm-no">Cancel</button><button class="btn danger" type="button" id="confirm-yes">Remove</button></div></div></div>
 </section>
 
@@ -1276,7 +1276,7 @@ $("refresh").onclick = async () => { $("refresh-label").textContent="Syncing…"
 $("pause-all").onclick = async () => { await apiJson("/api/account/pause_all", {method:"POST"}); toast("Updated","info"); idxLoad(); };
 $("clear-logs").onclick = async () => { await apiJson("/api/logs/clear", {method:"POST"}); toast("Cleared","info"); idxLoad(); };
 $("add-account").onclick = () => $("overlay").classList.add("show"); $("cancel").onclick = () => $("overlay").classList.remove("show");
-$("account-form").onsubmit = async e => { e.preventDefault(); try{ await apiJson("/api/account/add", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({uid:$("idx-uid").value.trim(), password:$("idx-password").value})}); $("overlay").classList.remove("show"); e.target.reset(); toast("Account added","success"); setTimeout(idxLoad, 500); }catch(err){ toast(err.message,"error"); } };
+$("account-form").onsubmit = async e => { e.preventDefault(); try{ await apiJson("/api/account/add", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({uid:$("idx-uid").value.trim(), password:$("idx-password").value, region:$("idx-region").value})}); $("overlay").classList.remove("show"); e.target.reset(); toast("Account added","success"); setTimeout(idxLoad, 500); }catch(err){ toast(err.message,"error"); } };
 
 /* 4. ADMIN / OWNER PANEL */
 let _admLogFilter = "all", _admCouponFilter = "all";
